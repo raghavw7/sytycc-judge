@@ -1,0 +1,11 @@
+services:
+  judge:
+    build: .
+    environment:
+      JUDGE_TOKEN: ${JUDGE_TOKEN:?Set JUDGE_TOKEN to a random secret in .env}
+      JUDGE_SLOTS: ${JUDGE_SLOTS:-1}
+      JUDGE_CONTAINER_RUNTIME: ${JUDGE_CONTAINER_RUNTIME:-runc}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
